@@ -6,8 +6,13 @@ fn read_directory() {
     for entry in entries {
         let entry = entry.unwrap();
         let path = entry.path();
+        let file_type = entry.file_type().unwrap();
 
-        println!("{}", path.display());
+        if file_type.is_dir() {
+            println!("directory name:{}", path.display())
+        } else {
+            println!("file name:{}", path.display())
+        }
     }
 }
 
