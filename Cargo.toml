@@ -1,6 +1,9 @@
 [package]
-name = "tree"
+name = "agent-cli-toolkit"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+[[bin]]
+name = "act"
+path = "src/main.rs"
