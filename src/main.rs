@@ -1,21 +1,18 @@
-use std::fs;
-
-fn read_directory() {
-    let entries = fs::read_dir(".").unwrap();
-
-    for entry in entries {
-        let entry = entry.unwrap();
-        let path = entry.path();
-        let file_type = entry.file_type().unwrap();
-
-        if file_type.is_dir() {
-            println!("directory name:{}", path.display())
-        } else {
-            println!("file name:{}", path.display())
-        }
-    }
-}
+use agent_cli_toolkit::cat;
+use std;
 
 fn main() {
-    read_directory();
+    let args: Vec<String> = std::env::args().collect();
+
+    match args[1].as_str() {
+        "cat" => {
+            println!("use cat");
+        }
+        "tree" => {
+            println!("use tree");
+        }
+        _ => {
+            println!("unknown command");
+        }
+    }
 }
