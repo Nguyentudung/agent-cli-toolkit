@@ -1,4 +1,4 @@
-// use agent_cli_toolkit::cat;
+use agent_cli_toolkit::cat;
 use std::{env, path::Path};
 
 fn main() {
@@ -26,18 +26,18 @@ fn main() {
     }
 
     // debug
-    println!("tool: {tool}\noption: {option}\npath: {:?}", files);
+    // println!("tool: {tool}\noption: {option}\npath: {:?}", files);
     // end debug
 
-    // match tool {
-    //     "cat" => {
-    //         cat::cat_is_option(option, files);
-    //     }
-    //     "tree" => {
-    //         println!("use tree");
-    //     }
-    //     _ => {
-    //         println!("unknown command");
-    //     }
-    // }
+    match tool {
+        "cat" => {
+            cat::cat_is_option(option, files);
+        }
+        "tree" => {
+            println!("use tree");
+        }
+        _ => {
+            println!("unknown command");
+        }
+    }
 }

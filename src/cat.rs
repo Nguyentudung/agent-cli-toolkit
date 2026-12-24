@@ -1,59 +1,43 @@
-// use std::fs;
-// use std::path::Path;
+use std::fs;
+use std::path::Path;
 
-// pub fn cat_is_option(option: &str, files: Vec<String>) {
-//     match option {
-//         "-r" => {
-//             read_file(files);
-//         }
-//         "*" => {
-//             read_all_file(files);
-//         }
-//         _ => {
-//             println!("Opps!");
-//         }
-//     }
-// }
+pub fn cat_is_option(option: &str, files: Vec<String>) {
+    match option {
+        "-r" => {
+            if files.len() < 2 {
+                read_file(&files[0]);
+            } else {
+                read_all_file(files);
+            }
+        }
+        _ => {
+            println!("Opps!");
+        }
+    }
+}
 
-// pub fn read_all_file(files: Vec<String>) {
-//     let etries = fs::read_dir(files).unwrap();
+pub fn read_all_file(files: Vec<String>) {
+    for file in &files {
+        let path = Path::new(file);
+        let file_type = path.metadata().unwrap().file_type();
 
-//     for entry in etries {
-//         let entry = entry.unwrap();
-//         let file_type = entry.file_type().unwrap();
+        if file_type.is_file() {
+            let file_name = path.file_name().unwrap();
+            println!("----------------");
+            println!("      {}       ", file_name.to_string_lossy());
+            println!("----------------");
 
-//         if file_type.is_file() {
-//             let file_name = entry.file_name();
-//             println!("----------------");
-//             println!("      {}       ", file_name.to_string_lossy());
-//             println!("----------------");
+            let content = fs::read_to_string(path).unwrap();
+            println!("{content}");
+        }
+    }
+}
 
-//             let content = fs::read_to_string(files).unwrap();
-//             println!("{content}");
-//         }
-//     }
-// }
-
-// pub fn read_file(files: Vec<String>) {
-//     if Path::new(files).is_file() {
-//         let content = fs::read_to_string(file).unwrap();
-//         println!("{content}");
-//     } else {
-//         println!("cat: {file}: Is a directory");
-//     }
-// }
-
-// pub fn get_file_type(path: &Path) {
-//     let entries = fs::read_dir(path).unwrap();
-
-//     for entry in entries {
-//         let entry = entry.unwrap();
-//         let file_type = entry.file_type().unwrap();
-
-//         if file_type.is_file() {
-//             println!("File: {:?}", entry.file_name());
-//         } else if file_type.is_dir() {
-//             println!("Folder: {:?}", entry.file_name());
-//         }
-//     }
-// }
+pub fn read_file(file: &str) {
+    if Path::new(file).is_file() {
+        let content = fs::read_to_string(file).unwrap();
+        println!("{content}");
+    } else {
+        println!("cat: {file}: Is a directory");
+    }
+}
