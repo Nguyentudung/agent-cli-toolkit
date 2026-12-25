@@ -3,6 +3,7 @@ use std::{env, path::Path};
 
 fn main() {
     let args: Vec<String> = env::args().collect();
+    let cat_help_path = "./docs/cat-help.txt";
 
     // act [TOOL]... [OPTION]... [FILE]
     let tool = args[1].as_str();
@@ -31,7 +32,7 @@ fn main() {
 
     match tool {
         "cat" => {
-            cat::cat_is_option(option, files);
+            cat::cat_is_option(option, files, cat_help_path);
         }
         "tree" => {
             println!("use tree");
