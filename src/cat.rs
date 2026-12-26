@@ -57,7 +57,16 @@ pub fn read_all_file(files: Vec<String>) {
 
 pub fn read_file(file: &str) {
     if Path::new(file).is_file() {
-        let content = fs::read_to_string(file).unwrap();
+        let content = match fs::read_to_string(file) {
+            Ok(content) => content,
+            Err(_) => match read_byte(file) {
+                Ok(content) => content,
+                Err(error) => {
+                    eprint!("Error reading bytecode (read_byte): {error}");
+                    return;
+                }
+            },
+        };
         println!("{content}");
     } else {
         println!("cat: {file}: Is a directory");
@@ -72,4 +81,10 @@ pub fn file_header(file_name: &str) {
     println!("{border}");
     println!("{content}");
     println!("{border}");
+}
+
+// Read a file containing bytecode
+pub fn read_byte(file: &str) -> Result<String, std::io::Error> {
+    let content = fs::read(file)?;
+    Ok(String::from_utf8_lossy(&content).to_string())
 }
